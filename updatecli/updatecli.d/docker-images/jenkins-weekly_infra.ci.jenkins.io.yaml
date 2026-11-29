@@ -36,10 +36,11 @@ targets:
   updateReleaseInConfig:
     sourceid: latestRelease
     name: Update jenkinsciinfra/jenkins-weekly docker image tag on infra.ci.jenkins.io
-    kind: yaml
+    kind: file
     spec:
-      file: config/privatek8s-sponsored/infra.ci.jenkins.io.yaml
-      key: $.controller.image.tag
+      file: config/privatek8s-sponsored/infra.ci.jenkins.io.yaml.gotmpl
+      matchpattern: "tag: .*"
+      replacepattern: 'tag: {{ source "latestRelease" }}'
     scmid: default
 
 actions:
