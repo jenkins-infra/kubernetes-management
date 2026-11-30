@@ -631,9 +631,6 @@ jobsDefinition:
       rating:
         jenkinsfilePath: Jenkinsfile_updatecli
         disableTagDiscovery: true
-      release:
-        jenkinsfilePath: Jenkinsfile_updatecli
-        disableTagDiscovery: true
       shared-tools:
         jenkinsfilePath: Jenkinsfile_updatecli
         disableTagDiscovery: true
