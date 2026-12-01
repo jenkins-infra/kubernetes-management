@@ -32,7 +32,7 @@ controller:
   image:
     registry: dockerhubmirror.azurecr.io
     repository: jenkinsciinfra/jenkins-lts
-    tag: 2.3.128-2.580.3
+    tag: 2.3.129-2.580.3
     pullPolicy: IfNotPresent
   nodeSelector:
     kubernetes.io/os: linux
