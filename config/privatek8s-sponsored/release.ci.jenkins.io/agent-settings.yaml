@@ -15,3 +15,163 @@ jenkins:
           - key: "azure.workload.identity/use"
             value: "true"
         waitForPodSec: 1200 # With Windows pods, the initial bootstrap takes 12 to 18 min (node startup + image pull + container startup) so the default 600s is too low
+    - azureVM:
+        azureCredentialsId: "azure-jenkins-sponsored-managed-identity"
+        name: "azure-vms-jenkins-sponsored"
+        deploymentTimeout: 1200
+        existingResourceGroupName: "release-ci-jenkins-io-ephemeral-agents"
+        maxVirtualMachinesLimit: 50
+        resourceGroupReferenceType: "existing"
+        vmTemplates:
+          - agentWorkspace: "/home/jenkins"
+            credentialsId: "azure-login"
+            diskType: "managed"
+            doNotUseMachineIfInitFails: false
+            enableUAMI: true
+            encryptionAtHost: true
+            ephemeralOSDisk: true
+            executeInitScriptAsRoot: true
+            existingStorageAccountName: "releaseciagentssponso"
+            imageReference:
+              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-amd64"
+              galleryImageVersion: "2.158.0"
+              galleryName: "prod_packer_images"
+              galleryResourceGroup: "prod-packer-images"
+              gallerySubscriptionId: "1e7d5219-acbc-4495-8629-bdbb22e9b3ed"
+            imageTopLevelType: "advanced"
+            initScript: |-
+              #!/bin/bash
+              set -eux
+              echo "START CLOUDINIT"
+              # Setup Datadog service
+              (
+                systemctl stop datadog-agent.service
+                mkdir -p /var/log/datadog /etc/datadog-agent
+                sed 's/api_key:.*/api_key: ${JENKINS_CI_DATADOG_API_KEY}/' /etc/datadog-agent/datadog.yaml.example > /etc/datadog-agent/datadog.yaml
+                echo "tags: [\"jenkins_controller:infra.ci.jenkins.io\", \"jenkins_agent_type:ephemeral_azurevm\"]" >> /etc/datadog-agent/datadog.yaml
+                sed -i 's/# site:.*/site: datadoghq.com/' /etc/datadog-agent/datadog.yaml
+                chown dd-agent:dd-agent /etc/datadog-agent/datadog.yaml
+                chmod 640 /etc/datadog-agent/datadog.yaml
+                chown dd-agent:dd-agent /var/log/datadog
+                chmod 770 /var/log/datadog
+                systemctl daemon-reload
+                systemctl enable datadog-agent.service
+                systemctl start datadog-agent.service
+              ) 2>&1 | tee /var/log/agent-init-datadog.log
+              # Setup Docker Engine
+              mkdir -p /etc/docker
+              cat <<EOF >/etc/docker/daemon.json
+              {
+                "registry-mirrors": ["https://dockerhubmirror.azurecr.io"]
+              }
+              EOF
+              systemctl daemon-reload
+              systemctl restart docker
+              export DEFAULT_JDK=/opt/jdk-21
+              update-alternatives --install /usr/bin/java java "^${DEFAULT_JDK}/bin/java" 2000
+              echo "JAVA_HOME=^${DEFAULT_JDK}" >> /etc/environment
+
+              # Retrieve and restore Maven cache from the regional Azure Fileshare
+              fileshare_url=https://cacheeastus2.file.core.windows.net/cache-east-us-2
+              mvn_local_repo=/home/jenkins/.m2/repository
+              mkdir -p "^${mvn_local_repo}"
+              chown -R jenkins:jenkins /home/jenkins
+              azcopy login --identity
+              # Marker file containing the archive name created in https://github.com/jenkins-infra/infra-cronjobs/blob/maven-cacher/create-archive.sh
+              azcopy copy "^${fileshare_url}/maven_cache_archive_name" "^${mvn_local_repo}"
+              archive_name="$(cat "^${mvn_local_repo}/maven_cache_archive_name")"
+              time azcopy copy "^${fileshare_url}/^${archive_name}" "^${mvn_local_repo}"
+              time tar xf "^${mvn_local_repo}/^${archive_name}" --owner=jenkins --group=jenkins -C "^${mvn_local_repo}"
+
+              rm -f /etc/sudoers.d/90-cloud-init-users
+              echo "END CLOUDINIT"
+            javaPath: "/opt/jdk-25/bin/java"
+            jvmOptions: "-XX:+PrintCommandLineFlags"
+            labels: "infratest-linux"
+            launcher: "ssh"
+            location: "East US 2"
+            maxVirtualMachinesLimit: 50
+            noOfParallelJobs: 1
+            osDiskSize: 150
+            osDiskStorageAccountType: "Standard_LRS"
+            osType: "Linux"
+            retentionStrategy: "azureVMCloudOnce"
+            spotInstance: false
+            storageAccountNameReferenceType: "existing"
+            storageAccountType: "Standard_LRS"
+            subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
+            templateDesc: "Dynamically provisioned Ubuntu 22.04 LTS x86_64 machine"
+            templateName: "infratest-ubuntu-22-amd64-jdk25"
+            trustedLaunch: true
+            uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
+            usageMode: NORMAL
+            usePrivateIP: true
+            virtualMachineSize: "Standard_D4ads_v7" # 4 vCPUS / 16 Gb / Max 150 Gb local storage
+            virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
+            virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
+          - agentWorkspace: "C:/Jenkins/agent"
+            credentialsId: "azure-login"
+            diskType: "managed"
+            doNotUseMachineIfInitFails: true
+            enableMSI: false
+            enableUAMI: true
+            encryptionAtHost: true
+            ephemeralOSDisk: "true"
+            executeInitScriptAsRoot: false
+            existingStorageAccountName: "releaseciagentssponso"
+            imageReference:
+              galleryImageDefinition: "jenkins-agent-windows-2025-amd64"
+              galleryImageVersion: "2.158.0"
+              galleryName: "prod_packer_images"
+              galleryResourceGroup: "prod-packer-images"
+              gallerySubscriptionId: "1e7d5219-acbc-4495-8629-bdbb22e9b3ed"
+            # Escape '$' in JCasc with '^' - ref. https://github.com/jenkinsci/configuration-as-code-plugin/blob/master/docs/features/secrets.adoc#passing-secrets-through-variables
+            initScript: |
+              # Setup datadog
+              (Get-Content C:\ProgramData\Datadog\datadog.yaml -Raw) -Replace 'api_key:', 'api_key: ${JENKINS_CI_DATADOG_API_KEY}' | Set-Content C:\ProgramData\Datadog\datadog.yaml
+              Add-Content -Path C:\ProgramData\Datadog\datadog.yaml -Value "tags: [`"jenkins_controller:release.ci.jenkins.io`", `"jenkins_agent_type:ephemeral_azurevm`", `"jenkins_agent_description:infratest-windows`"]"
+              & "$env:ProgramFiles\Datadog\Datadog Agent\bin\agent.exe" restart-service
+
+              $javaHome = "C:/tools/jdk-25"
+              [System.Environment]::SetEnvironmentVariable("JAVA_HOME", ^${javaHome}, "Machine")
+              [System.Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";^${javaHome}\bin", "Machine")
+              $Env:Path += ";^${javaHome}\bin"
+
+              # Retrieve Maven cache from regional fileshare
+              $mvnLocalRepo = 'C:/Users/jenkins/.m2/repository'
+              New-Item -ItemType Directory -Force -Path $mvnLocalRepo | Out-Null
+              azcopy login --identity
+              # Marker file containing the archive name created in https://github.com/jenkins-infra/infra-cronjobs/blob/maven-cacher/create-archive.sh
+              azcopy copy https://cacheswedencentral.file.core.windows.net/cache-sweden-central/maven_cache_archive_name $mvnLocalRepo
+              $archiveName = (Get-Content "^${mvnLocalRepo}/maven_cache_archive_name" -Raw).Trim()
+              azcopy copy "https://cacheswedencentral.file.core.windows.net/cache-sweden-central/^${archiveName}" $mvnLocalRepo
+              tar xf "^${mvnLocalRepo}/^${archiveName}" -C $mvnLocalRepo
+              icacls $mvnLocalRepo /grant "jenkins:(OI)(CI)M" /T /C
+              Get-Date
+            imageTopLevelType: "advanced"
+            launcher: "ssh"
+            javaPath: "C:/tools/jdk-25/bin/java"
+            jvmOptions: "-XX:+PrintCommandLineFlags"
+            labels: "infratest-windows"
+            location: "East US 2"
+            maxVirtualMachinesLimit: 10
+            noOfParallelJobs: 1
+            osDiskSize: 150
+            osDiskStorageAccountType: Standard_LRS
+            osType: "Windows"
+            retentionStrategy: "azureVMCloudOnce"
+            shutdownOnIdle: false
+            spotInstance: false
+            storageAccountNameReferenceType: "existing"
+            storageAccountType: "Standard_LRS"
+            subnetName: "cert-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
+            templateDesc: "Dynamically provisioned Windows 2025 Maven-25 machine"
+            templateDisabled: false
+            templateName: "infratest-win-2025-amd64-jdk25"
+            trustedLaunch: true
+            uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
+            usageMode: "NORMAL"
+            usePrivateIP: true
+            virtualMachineSize: "Standard_D8ads_v6"
+            virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
+            virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
