@@ -1,6 +1,6 @@
 tool:
   git:
     installations:
-    - home: "git"
-      name: "git-native"
-    - name: "jgit"
+      - home: "git"
+        name: "git-native"
+      - name: "jgit"
