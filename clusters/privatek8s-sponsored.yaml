@@ -102,7 +102,7 @@ releases:
       # Required to expose the Web UI to the VPN (primary ingress of the jenkins helm chart)
       - private-nginx-ingress/private-nginx-ingress
     values:
-      - ../config/privatek8s-sponsored/release.ci.jenkins.io.yaml
+      - ../config/privatek8s-sponsored/release.ci.jenkins.io.yaml.gotmpl
     secrets:
       - ../secrets/config/release.ci.jenkins.io/jenkins-secrets.yaml
   - name: github-comment-ops

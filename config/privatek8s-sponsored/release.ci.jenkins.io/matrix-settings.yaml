@@ -1,0 +1,27 @@
+jenkins:
+  authorizationStrategy:
+    globalMatrix:
+      entries:
+        - group:
+            name: "admins"
+            permissions:
+              - "Overall/Administer"
+        - group:
+            name: "authenticated"
+            permissions:
+              - "Job/Read"
+              - "Overall/Read"
+              - "Overall/SystemRead"
+        - group:
+            name: "jenkins-admins"
+            permissions:
+              - "Overall/Administer"
+        - group:
+            name: "release-core-dev"
+            permissions:
+              - "Job/Build"
+              - "Job/Cancel"
+        - group:
+            name: "release-core"
+            permissions:
+              - "Overall/Administer"
