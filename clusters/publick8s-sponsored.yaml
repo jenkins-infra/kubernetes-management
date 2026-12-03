@@ -99,7 +99,7 @@ releases:
   - name: incrementals-jenkins-io
     namespace: incrementals-jenkins-io
     chart: jenkins-infra/incrementals-publisher
-    version: 0.8.22
+    version: 0.8.23
     values:
       - ../config/publick8s-sponsored/incrementals-jenkins-io.yaml
     secrets:
@@ -189,7 +189,7 @@ releases:
   - name: accounts-jenkins-io
     namespace: accounts-jenkins-io
     chart: jenkins-infra/accountapp
-    version: 0.11.29
+    version: 0.11.30
     needs:
       - ldap-jenkins-io/ldap-jenkins-io
     values:
@@ -270,7 +270,7 @@ releases:
   - name: plugin-site-issues-jenkins-io
     namespace: plugin-site-issues-jenkins-io
     chart: jenkins-infra/plugin-site-issues
-    version: 0.4.50
+    version: 0.4.51
     values:
       - ../config/publick8s-sponsored/plugin-site-issues-jenkins-io.yaml
     secrets:
