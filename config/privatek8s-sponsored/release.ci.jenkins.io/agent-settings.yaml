@@ -1,0 +1,17 @@
+jenkins:
+  numExecutors: 0
+  clouds:
+    - kubernetes:
+        containerCapStr: "100"
+        jenkinsUrl: "http://release-ci-jenkins-io.release-ci-jenkins-io.svc.cluster.local:8080"
+        maxRequestsPerHostStr: "300"
+        webSocket: true
+        name: "kubernetes"
+        namespace: "release-ci-jenkins-io-agents"
+        podRetention: "Never"
+        podLabels:
+          - key: "jenkins/release-ci-jenkins-io-agent"
+            value: "true"
+          - key: "azure.workload.identity/use"
+            value: "true"
+        waitForPodSec: 1200 # With Windows pods, the initial bootstrap takes 12 to 18 min (node startup + image pull + container startup) so the default 600s is too low
