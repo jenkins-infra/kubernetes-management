@@ -29,6 +29,7 @@ networkPolicy:
       # TODO: track with updatecli from https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
       name: "release-ci-jenkins-io"
 controller:
+  # Extracted in its own file for easier tracking with updatecli
   image:
 {{ readFile "./release.ci.jenkins.io/image.yaml" | indent 4 }}
   nodeSelector:
