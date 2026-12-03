@@ -37,8 +37,8 @@ targets:
     name: Update jenkinsciinfra/jenkins-lts docker image tag
     kind: yaml
     spec:
-      file: config/privatek8s-sponsored/release.ci.jenkins.io.yaml
-      key: $.controller.image.tag
+      file: config/privatek8s-sponsored/release.ci.jenkins.io/image.yaml
+      key: $.tag
     scmid: default
 
 actions:
