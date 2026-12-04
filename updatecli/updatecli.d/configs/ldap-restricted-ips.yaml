@@ -52,9 +52,9 @@ sources:
     name: Retrieve the Jfrog (repo.jenkins-cio.org) outbound IPs
     kind: json
     spec:
-      engine: dasel/v3
+      engine: dasel/v2
       file: https://my.jfrog.com/api/jmis/v1/ip-ranges
-      key: 'filter(cloud=="aws" && region=="us-east-1" && service=="jfrog_cloud_cidr")[0].cidr'
+      key: all().filter(equal(cloud,aws)).filter(equal(region,us-east-1)).filter(equal(service,jfrog_cloud_cidr)).cidr.all().merge()
     # Change the json list to a comma-separated list into a single string
     transformers:
       - trimprefix: '['
