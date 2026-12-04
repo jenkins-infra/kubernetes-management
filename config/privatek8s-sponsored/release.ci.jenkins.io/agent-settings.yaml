@@ -48,7 +48,7 @@ jenkins:
                 systemctl stop datadog-agent.service
                 mkdir -p /var/log/datadog /etc/datadog-agent
                 sed 's/api_key:.*/api_key: ${JENKINS_CI_DATADOG_API_KEY}/' /etc/datadog-agent/datadog.yaml.example > /etc/datadog-agent/datadog.yaml
-                echo "tags: [\"jenkins_controller:infra.ci.jenkins.io\", \"jenkins_agent_type:ephemeral_azurevm\"]" >> /etc/datadog-agent/datadog.yaml
+                echo "tags: [\"jenkins_controller:release.ci.jenkins.io\", \"jenkins_agent_type:ephemeral_azurevm\"]" >> /etc/datadog-agent/datadog.yaml
                 sed -i 's/# site:.*/site: datadoghq.com/' /etc/datadog-agent/datadog.yaml
                 chown dd-agent:dd-agent /etc/datadog-agent/datadog.yaml
                 chmod 640 /etc/datadog-agent/datadog.yaml
@@ -164,7 +164,7 @@ jenkins:
             spotInstance: false
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
-            subnetName: "cert-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
+            subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
             templateDesc: "Dynamically provisioned Windows 2025 Maven-25 machine"
             templateDisabled: false
             templateName: "infratest-win-2025-amd64-jdk25"
