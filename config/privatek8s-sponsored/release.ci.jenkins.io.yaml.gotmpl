@@ -57,6 +57,8 @@ controller:
     requests:
       cpu: "2"
       memory: "4Gi"
+  podLabels:
+    "azure.workload.identity/use": "true"
   podSecurityContextOverride:
     runAsUser: 1000
     runAsNonRoot: true
