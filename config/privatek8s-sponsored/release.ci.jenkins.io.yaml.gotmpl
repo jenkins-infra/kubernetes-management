@@ -1,0 +1,130 @@
+serviceAccount:
+  # Managed by Terraform to allow enabling Federated Identities
+  create: false
+  # TODO: track with updatecli from https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
+  name: release-ci-jenkins-io-controller
+serviceAccountAgent:
+  # Managed by Terraform to allow enabling Federated Identities
+  create: false
+rbac:
+  create: true
+  readSecrets: true
+persistence:
+  enabled: true
+  # TODO: track with updatecli from https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
+  existingClaim: release-ci-jenkins-io-data
+agent:
+  componentName: "agent"
+networkPolicy:
+  # As of today, 2020-06-19, network policy is not supported for windows node
+  # https://docs.microsoft.com/en-us/azure/aks/windows-node-limitations#are-all-features-supported-with-windows-nodes
+  # This is a blocker for the release environment as in the current state,
+  # windows containers are not allowed to connect on main Jenkins.
+  # I disable it for now
+  # enabled: true
+  enabled: false
+  internalAgents:
+    allowed: true
+    namespaceLabels:
+      # TODO: track with updatecli from https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
+      name: "release-ci-jenkins-io"
+controller:
+  # Extracted in its own file for easier tracking with updatecli
+  image:
+{{ readFile "./release.ci.jenkins.io/image.yaml" | indent 4 }}
+  nodeSelector:
+    kubernetes.io/os: linux
+    # TODO: track with updatecli from https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
+    kubernetes.azure.com/agentpool: releacictrl
+    kubernetes.io/arch: arm64
+  tolerations:
+    - key: "kubernetes.io/arch"
+      operator: "Equal"
+      value: "arm64"
+      effect: "NoSchedule"
+    - key: "jenkins"
+      operator: "Equal"
+      value: "release.ci.jenkins.io"
+      effect: "NoSchedule"
+    - key: "jenkins-component"
+      operator: "Equal"
+      value: "controller"
+      effect: "NoSchedule"
+  resources:
+    limits:
+      cpu: "2"
+      memory: "4Gi"
+    requests:
+      cpu: "2"
+      memory: "4Gi"
+  podSecurityContextOverride:
+    runAsUser: 1000
+    runAsNonRoot: true
+    supplementalGroups: [1000]
+    ## Commented out after initial installation
+    # fsGroup: 1000 # Uncomment once for new volumes
+    # fsGroupChangePolicy: OnRootMismatch # Uncomment once for new volumes
+  probes:
+    startupProbe:
+      initialDelaySeconds: 60
+    livenessProbe:
+      initialDelaySeconds: 60
+    readinessProbe:
+      initialDelaySeconds: 60
+  testEnabled: false
+  overwritePlugins: true
+  serviceType: "ClusterIP"
+  javaOpts: >
+    -XshowSettings:vm -XX:+UseStringDeduplication -XX:+ParallelRefProcEnabled -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=/tmp/ -XX:+UseG1GC -Djava.net.preferIPv4Stack=true
+  JCasC:
+    enabled: true
+    defaultConfig: false
+    configScripts:
+      credentials: |
+{{ readFile "./release.ci.jenkins.io/credentials.yaml" | indent 8 }}
+      agent-settings: |
+{{ readFile "./release.ci.jenkins.io/agent-settings.yaml" | indent 8 }}
+      jobs-settings: |
+{{ readFile "./release.ci.jenkins.io/jobs-settings.yaml" | indent 8 }}
+      ldap-settings: |
+{{ readFile "./release.ci.jenkins.io/ldap-settings.yaml" | indent 8 }}
+      advisor-settings: |
+{{ readFile "./release.ci.jenkins.io/advisor-settings.yaml" | indent 8 }}
+      jenkins-url-and-resource-root: |
+{{ readFile "./release.ci.jenkins.io/jenkins-url-and-resource-root.yaml" | indent 8 }}
+      matrix-settings: |
+{{ readFile "./release.ci.jenkins.io/matrix-settings.yaml" | indent 8 }}
+      timestamper-settings: |
+{{ readFile "./release.ci.jenkins.io/timestamper-settings.yaml" | indent 8 }}
+      system-settings: |
+{{ readFile "./release.ci.jenkins.io/system-settings.yaml" | indent 8 }}
+      security: |
+{{ readFile "./release.ci.jenkins.io/security.yaml" | indent 8 }}
+      custom-header: |
+{{ readFile "./release.ci.jenkins.io/custom-header.yaml" | indent 8 }}
+      tools-config: |
+{{ readFile "./release.ci.jenkins.io/tools-config.yaml" | indent 8 }}
+  sidecars:
+    configAutoReload:
+      env:
+        # https://github.com/kiwigrid/k8s-sidecar#configuration-environment-variables
+        - name: METHOD
+          # Polling mode (instead of watching kube API)
+          value: "SLEEP"
+        # https://github.com/kiwigrid/k8s-sidecar#configuration-environment-variables
+        - name: SLEEP_TIME
+          # Time in seconds between two polls
+          value: "60"
+  installPlugins: false
+  ingress:
+    enabled: true
+    hostName: release.ci.jenkins.io
+    resourceRootUrl: assets.release.ci.jenkins.io
+    ingressClassName: private-nginx
+    annotations:
+      "cert-manager.io/cluster-issuer": "letsencrypt-prod"
+      "nginx.ingress.kubernetes.io/proxy-body-size": "500m"
+    tls:
+      - hosts:
+          - release.ci.jenkins.io
+        secretName: release.ci.jenkins.io-cert
