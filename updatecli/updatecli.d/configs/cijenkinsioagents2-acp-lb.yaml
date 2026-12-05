@@ -18,23 +18,23 @@ sources:
     kind: json
     name: Retrieve the subnet ID for the ACP AWS LB from infra report
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio-agents-2.services.artifact-caching-proxy.subnet_id
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].services["artifact-caching-proxy"].subnet_id'
   acpLbIp:
     kind: json
     name: Retrieve the LB private IP for the ACP AWS LB from infra report
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio-agents-2.services.artifact-caching-proxy.private_ip
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].services["artifact-caching-proxy"].private_ip'
   acpStorageClass:
     kind: json
     name: Retrieve the storage class to use for the ACP storage
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: aws\.ci\.jenkins\.io.agents_kubernetes_clusters.cijenkinsio-agents-2.services.artifact-caching-proxy.storage_class
+      key: '$this["aws.ci.jenkins.io"].agents_kubernetes_clusters["cijenkinsio-agents-2"].services["artifact-caching-proxy"].storage_class'
 
 targets:
   updateAcpLbIp:

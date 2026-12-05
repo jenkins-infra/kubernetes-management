@@ -18,25 +18,25 @@ sources:
     kind: json
     name: Retrieve the PVC name for get-jenkins-io
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
-      key: .get\.jenkins\.io.mirrorbits.pvc_name
+      key: '$this["get.jenkins.io"].mirrorbits.pvc_name'
   contentPvcSubdir:
     kind: json
     name: Retrieve the subdir inside the PVC for component "mirrorbits" in get-jenkins-io
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
-      key: .get\.jenkins\.io.mirrorbits.share_uri
+      key: '$this["get.jenkins.io"].mirrorbits.share_uri'
     transformers:
       - addprefix: '.'
   geoipdataPvcName:
     kind: json
     name: Retrieve the pvc name for geoipdata
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
-      key: .get\.jenkins\.io.geoipdata.pvc_name
+      key: '$this["get.jenkins.io"].geoipdata.pvc_name'
 
 targets:
   updateContentPvcName:
