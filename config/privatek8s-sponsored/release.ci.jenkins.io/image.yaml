@@ -1,4 +1,4 @@
 registry: dockerhubmirror.azurecr.io
 repository: jenkinsciinfra/jenkins-lts
-tag: 2.3.130-2.580.3
+tag: 2.3.132-2.580.3
 pullPolicy: IfNotPresent
