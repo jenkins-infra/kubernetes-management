@@ -158,26 +158,12 @@ controller:
           themeManager:
             disableUserThemes: false
             theme: "darkSystem"
-          customHeader:
-            enabled: true
-            header:
-              context:
-                showFolderWeather: true
-                showJobWeather: true
-            headerColor:
-              backgroundColor: "#3B3B3B"
-              color: "white"
-            logo: "default"
-            logoText: "Jenkins"
-            title: "with the <a href=\"https://plugins.jenkins.io/customizable-header/\">customizable-header</a>\
-              \ plugin"
         jenkins:
           quietPeriod: 0 # No need to wait between build scheduling
           disabledAdministrativeMonitors:
             - "jenkins.security.QueueItemAuthenticatorMonitor"
           views:
             - all:
-                description: "<center><p style=\"font-size: 18px;\">The <a href=\"/design-library/\" rel=\"nofollow\">Design Library</a> makes it easy for developers to build complex and consistent interfaces using Jenkins UI components.</p></center>"
                 name: "all"
           markupFormatter:
             rawHtml:
