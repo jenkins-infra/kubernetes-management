@@ -17,9 +17,9 @@ sources:
     kind: json
     name: Retrieve the puppet master outbound IPs
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
-      key: .puppet\.jenkins\.io.outbound_ips
+      key: '$this["puppet.jenkins.io"].outbound_ips'
     transformers:
       - addsuffix: '/32'
 
@@ -27,9 +27,9 @@ sources:
     name: Retrieve the publick8s-sponsored outbound IPs
     kind: json
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
-      key: .publick8s-sponsored.lb_outbound_ips.ipv4
+      key: '$this["publick8s-sponsored"].lb_outbound_ips.ipv4'
     transformers:
       - trimprefix: '['
       - trimsuffix: ']'
@@ -42,10 +42,10 @@ sources:
     name: Retrieve the publick8s-sponsored pod CNI CIDR
     kind: json
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/azure.json
       # Ipv4 is always the first element
-      key: .publick8s-sponsored.pod_cidrs.[0]
+      key: '$this["publick8s-sponsored"].pod_cidrs[0]'
 
   # https://jfrog.com/knowledge-base/what-are-artifactory-cloud-nated-ips/
   jfrog:
@@ -67,9 +67,9 @@ sources:
     name: Retrieve the ci.jenkins.io outbound IPs from AWS
     kind: json
     spec:
-      engine: dasel/v2
+      engine: dasel/v3
       file: https://reports.jenkins.io/jenkins-infra-data-reports/aws-sponsorship.json
-      key: .aws\.ci\.jenkins\.io.service_ips.ipv4
+      key: '$this["aws.ci.jenkins.io"].service_ips.ipv4'
     transformers:
       - addsuffix: "/32"
 
