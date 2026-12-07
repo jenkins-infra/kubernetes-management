@@ -53,3 +53,6 @@ podAnnotations:
     [
       {"source":"nodejs","service":"uplink.jenkins.io"}
     ]
+
+postgresql:
+  useTLS: true
