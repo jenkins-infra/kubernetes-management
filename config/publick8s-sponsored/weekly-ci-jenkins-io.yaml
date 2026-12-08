@@ -157,7 +157,9 @@ controller:
             showGraphOnJobPage: false # change to true if pipeline-stage-view is removed
           themeManager:
             disableUserThemes: false
-            theme: "darkSystem"
+            theme:
+              light: "noOp"
+              dark: "dark"
         jenkins:
           quietPeriod: 0 # No need to wait between build scheduling
           disabledAdministrativeMonitors:
