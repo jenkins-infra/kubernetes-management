@@ -73,7 +73,9 @@ targets:
     name: Bump Azure Gallery Image Version
     kind: file
     spec:
-      file: config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
+      files:
+        - config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
+        - config/privatek8s-sponsored/release.ci.jenkins.io/agent-settings.yaml
       matchpattern: 'galleryImageVersion: ".*"'
       replacepattern: 'galleryImageVersion: "{{ source `packerImageVersion` }}"'
     scmid: default
@@ -82,7 +84,9 @@ targets:
     name: Bump docker images version
     kind: file
     spec:
-      file: config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
+      files:
+        - config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
+        - config/privatek8s-sponsored/release.ci.jenkins.io/agent-settings.yaml
       matchpattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:.*'
       replacepattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:{{ source `packerImageVersion` }}'
     scmid: default
@@ -91,8 +95,10 @@ actions:
   default:
     kind: github/pullrequest
     scmid: default
-    title: Bump agent templates for infra.ci.jenkins.io (packer-image {{ source `packerImageVersion` }})
+    title: Bump agent templates (packer-image {{ source `packerImageVersion` }})
     spec:
       labels:
         - dependencies
         - agent-templates
+        - infra.ci.jenkins.io
+        - release.ci.jenkins.io
