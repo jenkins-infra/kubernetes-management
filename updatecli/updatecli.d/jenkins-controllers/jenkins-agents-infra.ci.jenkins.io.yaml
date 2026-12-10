@@ -86,7 +86,6 @@ targets:
     spec:
       files:
         - config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
-        - config/privatek8s-sponsored/release.ci.jenkins.io/agent-settings.yaml
       matchpattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:.*'
       replacepattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:{{ source `packerImageVersion` }}'
     scmid: default
