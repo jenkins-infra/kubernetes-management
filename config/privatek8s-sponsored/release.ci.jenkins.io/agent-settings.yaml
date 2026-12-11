@@ -34,7 +34,7 @@ jenkins:
             existingStorageAccountName: "releaseciagentssponso"
             imageReference:
               galleryImageDefinition: "jenkins-agent-ubuntu-22.04-amd64"
-              galleryImageVersion: "2.158.0"
+              galleryImageVersion: "2.164.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
               gallerySubscriptionId: "1e7d5219-acbc-4495-8629-bdbb22e9b3ed"
@@ -121,7 +121,7 @@ jenkins:
             existingStorageAccountName: "releaseciagentssponso"
             imageReference:
               galleryImageDefinition: "jenkins-agent-windows-2025-amd64"
-              galleryImageVersion: "2.158.0"
+              galleryImageVersion: "2.164.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
               gallerySubscriptionId: "1e7d5219-acbc-4495-8629-bdbb22e9b3ed"
