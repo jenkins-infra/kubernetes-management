@@ -50,18 +50,10 @@ sources:
   # https://jfrog.com/knowledge-base/what-are-artifactory-cloud-nated-ips/
   jfrog:
     name: Retrieve the Jfrog (repo.jenkins-cio.org) outbound IPs
-    kind: json
+    kind: shell
     spec:
-      engine: dasel/v2
-      file: https://my.jfrog.com/api/jmis/v1/ip-ranges
-      key: all().filter(equal(cloud,aws)).filter(equal(region,us-east-1)).filter(equal(service,jfrog_cloud_cidr)).cidr.all().merge()
-    # Change the json list to a comma-separated list into a single string
-    transformers:
-      - trimprefix: '['
-      - trimsuffix: ']'
-      - replacer:
-          from: ' '
-          to: ','
+      # Merge the CIDRs of every matching entry, and fail instead of returning an empty list
+      command: curl --silent --show-error --fail https://my.jfrog.com/api/jmis/v1/ip-ranges | jq -er 'map(select(.cloud == "aws" and .region == "us-east-1" and .service == "jfrog_cloud_cidr") | .cidr[]) | if length == 0 then error("no JFrog CIDR found") else join(",") end'
 
   aws-ci-jenkins-io:
     name: Retrieve the ci.jenkins.io outbound IPs from AWS
