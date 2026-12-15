@@ -45,4 +45,4 @@ tool:
           - installSource:
               installers:
                 - maven:
-                    id: "3.10.2"
+                    id: "3.10.3"
