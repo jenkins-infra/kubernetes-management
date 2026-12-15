@@ -24,7 +24,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=amd64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.167.0
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -55,7 +55,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.167.0
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
                     command:
                       - /bin/bash
                       - -c
@@ -102,7 +102,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=arm64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.167.0
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -126,7 +126,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:2.167.0
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
                     command:
                       - /bin/bash
                       - -c
@@ -190,7 +190,7 @@ jenkins:
             ephemeralOSDisk: true
             executeInitScriptAsRoot: true
             imageReference:
-              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-amd64"
+              galleryImageDefinition: "jenkins-agent-ubuntu-26.04-amd64"
               galleryImageVersion: "2.167.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
@@ -257,8 +257,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "infra-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Ubuntu 22.04 LTS x86_64 machine"
-            templateName: "ubuntu-22"
+            templateDesc: "Dynamically provisioned Ubuntu 26.04 LTS x86_64 machine"
+            templateName: "ubuntu-26"
             trustedLaunch: true
             enableUAMI: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/infra-ci-jenkins-io-sponsored-commons/providers/Microsoft.ManagedIdentity/userAssignedIdentities/infra-ci-jenkins-io-sponsored-agents"
@@ -276,7 +276,7 @@ jenkins:
             ephemeralOSDisk: true
             executeInitScriptAsRoot: true
             imageReference:
-              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-arm64"
+              galleryImageDefinition: "jenkins-agent-ubuntu-26.04-arm64"
               galleryImageVersion: "2.167.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
@@ -330,7 +330,7 @@ jenkins:
               echo "END CLOUDINIT"
             javaPath: "/opt/jdk-25/bin/java"
             jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "linux-arm64 linux-arm64-docker arm64linux jdk21 maven-21 ubuntu-22-arm64 ubuntu-arm64"
+            labels: "linux-arm64 linux-arm64-docker arm64linux jdk21 maven-21 ubuntu-26-arm64 ubuntu-arm64"
             location: "East US 2"
             maxVirtualMachinesLimit: 50
             existingStorageAccountName: "infraciagentssponso"
@@ -343,8 +343,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "infra-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Ubuntu 22.04 LTS arm64 machine"
-            templateName: "ubuntu-22-arm64"
+            templateDesc: "Dynamically provisioned Ubuntu 26.04 LTS arm64 machine"
+            templateName: "ubuntu-26-arm64"
             trustedLaunch: true
             enableUAMI: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/infra-ci-jenkins-io-sponsored-commons/providers/Microsoft.ManagedIdentity/userAssignedIdentities/infra-ci-jenkins-io-sponsored-agents"
@@ -362,7 +362,7 @@ jenkins:
             ephemeralOSDisk: true
             executeInitScriptAsRoot: true
             imageReference:
-              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-arm64"
+              galleryImageDefinition: "jenkins-agent-ubuntu-26.04-arm64"
               galleryImageVersion: "2.167.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
@@ -416,7 +416,7 @@ jenkins:
               echo "END CLOUDINIT"
             javaPath: "/opt/jdk-25/bin/java"
             jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "linux-arm64-maven-17 jdk17 maven-17 ubuntu-22-arm64-maven-17 ubuntu-arm64-maven-17"
+            labels: "linux-arm64-maven-17 jdk17 maven-17 ubuntu-26-arm64-maven-17 ubuntu-arm64-maven-17"
             location: "East US 2"
             maxVirtualMachinesLimit: 50
             existingStorageAccountName: "infraciagentssponso"
@@ -429,8 +429,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "infra-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Ubuntu 22.04 maven-17 LTS arm64 machine"
-            templateName: "ubuntu-22-arm64-maven-17"
+            templateDesc: "Dynamically provisioned Ubuntu 26.04 maven-17 LTS arm64 machine"
+            templateName: "ubuntu-26-arm64-maven-17"
             trustedLaunch: true
             enableUAMI: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/infra-ci-jenkins-io-sponsored-commons/providers/Microsoft.ManagedIdentity/userAssignedIdentities/infra-ci-jenkins-io-sponsored-agents"
@@ -448,7 +448,7 @@ jenkins:
             ephemeralOSDisk: true
             executeInitScriptAsRoot: true
             imageReference:
-              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-arm64"
+              galleryImageDefinition: "jenkins-agent-ubuntu-26.04-arm64"
               galleryImageVersion: "2.167.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
@@ -502,7 +502,7 @@ jenkins:
               echo "END CLOUDINIT"
             javaPath: "/opt/jdk-25/bin/java"
             jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "linux-arm64-maven-21 jdk21 maven-21 ubuntu-22-arm64-maven-21 ubuntu-arm64-maven-21"
+            labels: "linux-arm64-maven-21 jdk21 maven-21 ubuntu-26-arm64-maven-21 ubuntu-arm64-maven-21"
             location: "East US 2"
             maxVirtualMachinesLimit: 50
             existingStorageAccountName: "infraciagentssponso"
@@ -515,8 +515,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "infra-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Ubuntu 22.04 maven-21 LTS arm64 machine"
-            templateName: "ubuntu-22-arm64-maven-21"
+            templateDesc: "Dynamically provisioned Ubuntu 26.04 maven-21 LTS arm64 machine"
+            templateName: "ubuntu-26-arm64-maven-21"
             trustedLaunch: true
             enableUAMI: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/infra-ci-jenkins-io-sponsored-commons/providers/Microsoft.ManagedIdentity/userAssignedIdentities/infra-ci-jenkins-io-sponsored-agents"
@@ -534,7 +534,7 @@ jenkins:
             ephemeralOSDisk: true
             executeInitScriptAsRoot: true
             imageReference:
-              galleryImageDefinition: "jenkins-agent-ubuntu-22.04-arm64"
+              galleryImageDefinition: "jenkins-agent-ubuntu-26.04-arm64"
               galleryImageVersion: "2.167.0"
               galleryName: "prod_packer_images"
               galleryResourceGroup: "prod-packer-images"
@@ -588,7 +588,7 @@ jenkins:
               echo "END CLOUDINIT"
             javaPath: "/opt/jdk-25/bin/java"
             jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "ubuntu-22-arm64-maven-21-nonspot linux-arm64-maven-21-nonspot linux-arm64-nonspot"
+            labels: "ubuntu-26-arm64-maven-21-nonspot linux-arm64-maven-21-nonspot linux-arm64-nonspot"
             location: "East US 2"
             maxVirtualMachinesLimit: 50
             existingStorageAccountName: "infraciagentssponso"
@@ -601,8 +601,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "infra-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Ubuntu 22.04 maven-21 LTS arm64 machine nonspot"
-            templateName: "ubuntu-22-arm64-maven-21-nonspot"
+            templateDesc: "Dynamically provisioned Ubuntu 26.04 maven-21 LTS arm64 machine nonspot"
+            templateName: "ubuntu-26-arm64-maven-21-nonspot"
             trustedLaunch: true
             enableUAMI: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/infra-ci-jenkins-io-sponsored-commons/providers/Microsoft.ManagedIdentity/userAssignedIdentities/infra-ci-jenkins-io-sponsored-agents"
