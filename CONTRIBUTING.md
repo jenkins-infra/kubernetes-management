@@ -4,7 +4,7 @@ The Jenkins Infrastructure Charts project accepts contributions via GitHub pull 
 
 ## Sign Your Work
 
-The sign-off is a simple line at the end of the explanation for a commit. All commits needs to be signed. Your signature certifies that you wrote the patch or otherwise have the right to contribute the material.
+The sign-off is a simple line at the end of the explanation for a commit. All commits need to be signed. Your signature certifies that you wrote the patch or otherwise have the right to contribute the material.
 
 Then you just add a line to every git commit message:
 
