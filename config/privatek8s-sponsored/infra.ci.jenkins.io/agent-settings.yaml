@@ -24,7 +24,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=amd64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:9e22ab450790fa2c45e2c9929ed9c49b1a56412bbd166407954c7a8f4f642214
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -55,7 +55,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:9e22ab450790fa2c45e2c9929ed9c49b1a56412bbd166407954c7a8f4f642214
                     command:
                       - /bin/bash
                       - -c
@@ -102,7 +102,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=arm64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:991c064062b6cab610d9ff6c501f3cf0980889da16e8406f3cf382b5cc3247ea
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -126,7 +126,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:991c064062b6cab610d9ff6c501f3cf0980889da16e8406f3cf382b5cc3247ea
                     command:
                       - /bin/bash
                       - -c
