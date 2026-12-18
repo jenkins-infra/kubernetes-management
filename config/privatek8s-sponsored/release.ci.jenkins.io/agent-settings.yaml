@@ -23,7 +23,8 @@ jenkins:
         maxVirtualMachinesLimit: 50
         resourceGroupReferenceType: "existing"
         vmTemplates:
-          - agentWorkspace: "/home/jenkins"
+          - templateName: "infratest-ubuntu-26-amd64-jdk25"
+            agentWorkspace: "/home/jenkins"
             credentialsId: "azure-login"
             diskType: "managed"
             doNotUseMachineIfInitFails: false
@@ -101,7 +102,6 @@ jenkins:
             storageAccountType: "Standard_LRS"
             subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
             templateDesc: "Dynamically provisioned Ubuntu 26.04 LTS x86_64 machine"
-            templateName: "infratest-ubuntu-26-amd64-jdk25"
             trustedLaunch: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
             usageMode: NORMAL
@@ -109,7 +109,8 @@ jenkins:
             virtualMachineSize: "Standard_D4ads_v7" # 4 vCPUS / 16 Gb / Max 150 Gb local storage
             virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
             virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
-          - agentWorkspace: "C:/Jenkins/agent"
+          - templateName: "infratest-win-2025-amd64-jdk25"
+            agentWorkspace: "C:/Jenkins/agent"
             credentialsId: "azure-login"
             diskType: "managed"
             doNotUseMachineIfInitFails: true
@@ -167,7 +168,6 @@ jenkins:
             subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
             templateDesc: "Dynamically provisioned Windows 2025 Maven-25 machine"
             templateDisabled: false
-            templateName: "infratest-win-2025-amd64-jdk25"
             trustedLaunch: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
             usageMode: "NORMAL"
@@ -175,7 +175,8 @@ jenkins:
             virtualMachineSize: "Standard_D8ads_v6"
             virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
             virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
-          - agentWorkspace: "C:/Jenkins/agent"
+          - templateName: "packaging-windows-2025-amd64"
+            agentWorkspace: "C:/Jenkins/agent"
             credentialsId: "azure-login"
             diskType: "managed"
             doNotUseMachineIfInitFails: true
@@ -197,28 +198,9 @@ jenkins:
               (Get-Content C:\ProgramData\Datadog\datadog.yaml -Raw) -Replace 'api_key:', 'api_key: ${JENKINS_CI_DATADOG_API_KEY}' | Set-Content C:\ProgramData\Datadog\datadog.yaml
               Add-Content -Path C:\ProgramData\Datadog\datadog.yaml -Value "tags: [`"jenkins_controller:release.ci.jenkins.io`", `"jenkins_agent_type:ephemeral_azurevm`", `"jenkins_agent_description:infratest-windows`"]"
               & "$env:ProgramFiles\Datadog\Datadog Agent\bin\agent.exe" restart-service
-
-              $javaHome = "C:/tools/jdk-25"
-              [System.Environment]::SetEnvironmentVariable("JAVA_HOME", ^${javaHome}, "Machine")
-              [System.Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";^${javaHome}\bin", "Machine")
-              $Env:Path += ";^${javaHome}\bin"
-
-              # Retrieve Maven cache from regional fileshare
-              $mvnLocalRepo = 'C:/Users/jenkins/.m2/repository'
-              New-Item -ItemType Directory -Force -Path $mvnLocalRepo | Out-Null
-              azcopy login --identity
-              # Marker file containing the archive name created in https://github.com/jenkins-infra/infra-cronjobs/blob/maven-cacher/create-archive.sh
-              azcopy copy https://cacheswedencentral.file.core.windows.net/cache-sweden-central/maven_cache_archive_name $mvnLocalRepo
-              $archiveName = (Get-Content "^${mvnLocalRepo}/maven_cache_archive_name" -Raw).Trim()
-              azcopy copy "https://cacheswedencentral.file.core.windows.net/cache-sweden-central/^${archiveName}" $mvnLocalRepo
-              tar xf "^${mvnLocalRepo}/^${archiveName}" -C $mvnLocalRepo
-              icacls $mvnLocalRepo /grant "jenkins:(OI)(CI)M" /T /C
-              Get-Date
             imageTopLevelType: "advanced"
             launcher: "ssh"
-            javaPath: "C:/tools/jdk-25/bin/java"
-            jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "packaging-windows-weekly"
+            labels: "packaging-windows"
             location: "East US 2"
             maxVirtualMachinesLimit: 10
             noOfParallelJobs: 1
@@ -231,75 +213,8 @@ jenkins:
             storageAccountNameReferenceType: "existing"
             storageAccountType: "Standard_LRS"
             subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Windows 2025 for packaging Weekly MSI"
+            templateDesc: "Dynamically provisioned Windows 2025 for packaging MSI (no java required)"
             templateDisabled: false
-            templateName: "packaging-windows-2025-amd64-jdk25-weekly"
-            trustedLaunch: true
-            uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
-            usageMode: "NORMAL"
-            usePrivateIP: true
-            virtualMachineSize: "Standard_D8ads_v6"
-            virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
-            virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
-          - agentWorkspace: "C:/Jenkins/agent"
-            credentialsId: "azure-login"
-            diskType: "managed"
-            doNotUseMachineIfInitFails: true
-            enableMSI: false
-            enableUAMI: true
-            encryptionAtHost: true
-            ephemeralOSDisk: "true"
-            executeInitScriptAsRoot: false
-            existingStorageAccountName: "releaseciagentssponso"
-            imageReference:
-              galleryImageDefinition: "jenkins-agent-windows-2025-amd64"
-              galleryImageVersion: "2.170.0"
-              galleryName: "prod_packer_images"
-              galleryResourceGroup: "prod-packer-images"
-              gallerySubscriptionId: "1e7d5219-acbc-4495-8629-bdbb22e9b3ed"
-            # Escape '$' in JCasc with '^' - ref. https://github.com/jenkinsci/configuration-as-code-plugin/blob/master/docs/features/secrets.adoc#passing-secrets-through-variables
-            initScript: |
-              # Setup datadog
-              (Get-Content C:\ProgramData\Datadog\datadog.yaml -Raw) -Replace 'api_key:', 'api_key: ${JENKINS_CI_DATADOG_API_KEY}' | Set-Content C:\ProgramData\Datadog\datadog.yaml
-              Add-Content -Path C:\ProgramData\Datadog\datadog.yaml -Value "tags: [`"jenkins_controller:release.ci.jenkins.io`", `"jenkins_agent_type:ephemeral_azurevm`", `"jenkins_agent_description:infratest-windows`"]"
-              & "$env:ProgramFiles\Datadog\Datadog Agent\bin\agent.exe" restart-service
-
-              $javaHome = "C:/tools/jdk-25"
-              [System.Environment]::SetEnvironmentVariable("JAVA_HOME", ^${javaHome}, "Machine")
-              [System.Environment]::SetEnvironmentVariable("PATH", $Env:Path + ";^${javaHome}\bin", "Machine")
-              $Env:Path += ";^${javaHome}\bin"
-
-              # Retrieve Maven cache from regional fileshare
-              $mvnLocalRepo = 'C:/Users/jenkins/.m2/repository'
-              New-Item -ItemType Directory -Force -Path $mvnLocalRepo | Out-Null
-              azcopy login --identity
-              # Marker file containing the archive name created in https://github.com/jenkins-infra/infra-cronjobs/blob/maven-cacher/create-archive.sh
-              azcopy copy https://cacheswedencentral.file.core.windows.net/cache-sweden-central/maven_cache_archive_name $mvnLocalRepo
-              $archiveName = (Get-Content "^${mvnLocalRepo}/maven_cache_archive_name" -Raw).Trim()
-              azcopy copy "https://cacheswedencentral.file.core.windows.net/cache-sweden-central/^${archiveName}" $mvnLocalRepo
-              tar xf "^${mvnLocalRepo}/^${archiveName}" -C $mvnLocalRepo
-              icacls $mvnLocalRepo /grant "jenkins:(OI)(CI)M" /T /C
-              Get-Date
-            imageTopLevelType: "advanced"
-            launcher: "ssh"
-            javaPath: "C:/tools/jdk-25/bin/java"
-            jvmOptions: "-XX:+PrintCommandLineFlags"
-            labels: "packaging-windows-lts"
-            location: "East US 2"
-            maxVirtualMachinesLimit: 10
-            noOfParallelJobs: 1
-            osDiskSize: 150
-            osDiskStorageAccountType: Standard_LRS
-            osType: "Windows"
-            retentionStrategy: "azureVMCloudOnce"
-            shutdownOnIdle: false
-            spotInstance: false
-            storageAccountNameReferenceType: "existing"
-            storageAccountType: "Standard_LRS"
-            subnetName: "release-ci-jenkins-io-sponsored-vnet-ephemeral-agents"
-            templateDesc: "Dynamically provisioned Windows 2025 for packaging LTS MSI"
-            templateDisabled: false
-            templateName: "packaging-windows-2025-amd64-jdk25-lts"
             trustedLaunch: true
             uamiID: "/subscriptions/1e7d5219-acbc-4495-8629-bdbb22e9b3ed/resourceGroups/privatek8s-aks-sponsored/providers/Microsoft.ManagedIdentity/userAssignedIdentities/release-ci-jenkins-io-agents-sponsored"
             usageMode: "NORMAL"
