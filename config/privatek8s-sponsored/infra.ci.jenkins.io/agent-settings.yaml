@@ -24,7 +24,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=amd64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -55,7 +55,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
                     command:
                       - /bin/bash
                       - -c
@@ -102,7 +102,7 @@ jenkins:
             nodeSelector: "kubernetes.io/arch=arm64"
             containers:
               - name: jnlp
-                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
+                image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
                 command: "/usr/local/bin/jenkins-agent"
                 args: ""
                 envVars:
@@ -126,7 +126,7 @@ jenkins:
               spec:
                 initContainers:
                   - name: restore-maven-cache
-                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0
+                    image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:2.167.0@sha256:1eb947c8fa13fd80859d3b9bf5fd93792d4440d59f9ad92ed5e3c2ffd9fbb7dd
                     command:
                       - /bin/bash
                       - -c
