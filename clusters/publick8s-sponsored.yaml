@@ -32,7 +32,7 @@ releases:
   - name: datadog
     namespace: datadog
     chart: datadog/datadog
-    version: 3.285.1
+    version: 3.286.1
     values:
       - ../config/datadog.yaml.gotmpl
       - ../config/publick8s-sponsored/datadog.yaml
@@ -87,7 +87,7 @@ releases:
   - name: javadoc-jenkins-io
     namespace: javadoc-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/javadoc-jenkins-io.yaml
   - name: wiki-jenkins-io
@@ -107,7 +107,7 @@ releases:
   - name: rating-jenkins-io
     namespace: rating-jenkins-io
     chart: jenkins-infra/rating
-    version: 0.6.16
+    version: 0.6.18
     values:
       - ../config/publick8s-sponsored/rating-jenkins-io.yaml
     secrets:
@@ -139,13 +139,13 @@ releases:
   - name: get-jenkins-io-website
     namespace: get-jenkins-io
     chart: jenkins-infra/httpd
-    version: 2.1.4
+    version: 2.1.5
     values:
       - ../config/publick8s-sponsored/get-jenkins-io-website.yaml
   - name: staging-get-jenkins-io
     namespace: staging-get-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/staging-get-jenkins-io.yaml
   - name: updates-jenkins-io-content
@@ -165,7 +165,7 @@ releases:
   - name: updates-jenkins-io-redirections
     namespace: updates-jenkins-io
     chart: jenkins-infra/httpd
-    version: 2.1.4
+    version: 2.1.5
     values:
       - ../config/publick8s-sponsored/updates-jenkins-io-redirections.yaml
   - name: ldap-jenkins-io
@@ -179,7 +179,7 @@ releases:
   - name: weekly-ci-jenkins-io
     namespace: weekly-ci-jenkins-io
     chart: jenkins/jenkins
-    version: 5.15.12
+    version: 5.15.15
     needs:
       - public-nginx-ingress/public-nginx-ingress # Required to expose both the UI and the webhooks endpoint
     values:
@@ -189,7 +189,7 @@ releases:
   - name: accounts-jenkins-io
     namespace: accounts-jenkins-io
     chart: jenkins-infra/accountapp
-    version: 0.11.35
+    version: 0.11.36
     needs:
       - ldap-jenkins-io/ldap-jenkins-io
     values:
@@ -210,67 +210,67 @@ releases:
   - name: pkg-origin-jenkins-io
     namespace: pkg-origin-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/pkg-origin-jenkins-io.yaml.gotmpl
   - name: staging-pkg-origin-jenkins-io
     namespace: staging-pkg-origin-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/staging-pkg-origin-jenkins-io.yaml.gotmpl
   - name: reports-jenkins-io
     namespace: reports-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/reports-jenkins-io.yaml.gotmpl
   - name: builds-reports-jenkins-io
     namespace: builds-reports-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/builds-reports-jenkins-io.yaml.gotmpl
   - name: issue-redirect-jenkins-io
     namespace: issue-redirect-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/issue-redirect-jenkins-io.yaml.gotmpl
   - name: www-jenkins-io
     namespace: www-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/www-jenkins-io.yaml.gotmpl
   - name: contributors-jenkins-io
     namespace: contributors-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/contributors-jenkins-io.yaml
   - name: docs-jenkins-io
     namespace: docs-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/docs-jenkins-io.yaml.gotmpl
   - name: alpha-docs-jenkins-io
     namespace: alpha-docs-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/alpha-docs-jenkins-io.yaml
   - name: stats-jenkins-io
     namespace: stats-jenkins-io
     chart: jenkins-infra/nginx-website
-    version: 0.7.12
+    version: 0.7.13
     values:
       - ../config/publick8s-sponsored/stats-jenkins-io.yaml.gotmpl
   - name: plugin-site-issues-jenkins-io
     namespace: plugin-site-issues-jenkins-io
     chart: jenkins-infra/plugin-site-issues
-    version: 0.4.53
+    version: 0.4.55
     values:
       - ../config/publick8s-sponsored/plugin-site-issues-jenkins-io.yaml
     secrets:
@@ -278,7 +278,7 @@ releases:
   - name: plugins-jenkins-io
     namespace: plugins-jenkins-io
     chart: jenkins-infra/plugin-site
-    version: 0.6.12
+    version: 0.6.13
     values:
       - ../config/publick8s-sponsored/plugins-jenkins-io.yaml
     secrets:

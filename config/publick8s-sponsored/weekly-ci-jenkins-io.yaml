@@ -15,7 +15,7 @@ controller:
   image:
     registry: dockerhubmirror.azurecr.io
     repository: jenkinsciinfra/jenkins-weeklyci
-    tag: 3.10.104-2.594
+    tag: 3.10.106-2.595-1
     pullPolicy: IfNotPresent
   nodeSelector:
     kubernetes.io/arch: arm64
