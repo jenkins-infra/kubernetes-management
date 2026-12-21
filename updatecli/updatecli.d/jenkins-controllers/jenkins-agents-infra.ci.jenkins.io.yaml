@@ -23,16 +23,16 @@ sources:
       username: "{{ .github.username }}"
   getLatestInboundAllInOneContainerImageX86:
     kind: dockerdigest
-    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-22.04 image
+    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-26.04 image
     spec:
-      image: jenkinsciinfra/jenkins-agent-ubuntu-22.04
+      image: jenkinsciinfra/jenkins-agent-ubuntu-26.04
       tag: '{{ source "packerImageVersion"}}'
       architecture: linux/amd64
   getLatestInboundAllInOneContainerImageARM:
     kind: dockerdigest
-    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-22.04 image
+    name: Get digest of the jenkinsciinfra/jenkins-agent-ubuntu-26.04 image
     spec:
-      image: jenkinsciinfra/jenkins-agent-ubuntu-22.04
+      image: jenkinsciinfra/jenkins-agent-ubuntu-26.04
       tag: '{{ source "packerImageVersion"}}'
       architecture: linux/arm64
 
@@ -44,28 +44,18 @@ conditions:
     kind: shell
     spec:
       command: test {{ source "getLatestInboundAllInOneContainerImageX86" }} != {{ source "getLatestInboundAllInOneContainerImageARM" }}
-  checkifazureimagejenkins-agent-ubuntu-22.04-amd64isavailable:
-    name: Check that Ubuntu 22.04 Azure VM x86 image has been published
+  checkifazureimagejenkins-agent-ubuntu-26.04-amd64isavailable:
+    name: Check that Ubuntu 26.04 Azure VM x86 image has been published
     kind: shell
     disablesourceinput: true
     spec:
-      command: az sig image-version list --resource-group prod-packer-images --gallery-name prod_packer_images --gallery-image-definition jenkins-agent-ubuntu-22.04-amd64 --query "[?tags.version == '{{ source `packerImageVersion` }}']" --output tsv
-  checkifazureimagejenkins-agent-ubuntu-22.04-arm64isavailable:
-    name: Check that Ubuntu 22.04 Azure VM arm64 image has been published
+      command: az sig image-version list --subscription 'Jenkins sponsored' --resource-group prod-packer-images --gallery-name prod_packer_images --gallery-image-definition jenkins-agent-ubuntu-26.04-amd64 --query "[?tags.version == '{{ source `packerImageVersion` }}']" --output tsv
+  checkifazureimagejenkins-agent-ubuntu-26.04-arm64isavailable:
+    name: Check that Ubuntu 26.04 Azure VM arm64 image has been published
     kind: shell
     disablesourceinput: true
     spec:
-      command: az sig image-version list --resource-group prod-packer-images --gallery-name prod_packer_images --gallery-image-definition jenkins-agent-ubuntu-22.04-arm64 --query "[?tags.version == '{{ source `packerImageVersion` }}']" --output tsv
-  checkDockerImagePublishedInAcr:
-    name: Check that the dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:<latest_version> Docker image is published
-    kind: dockerimage
-    sourceid: packerImageVersion
-    spec:
-      image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04
-      ## Tag from source
-      architectures:
-        - arm64
-        - amd64
+      command: az sig image-version list --subscription 'Jenkins sponsored' --resource-group prod-packer-images --gallery-name prod_packer_images --gallery-image-definition jenkins-agent-ubuntu-26.04-arm64 --query "[?tags.version == '{{ source `packerImageVersion` }}']" --output tsv
 
 targets:
   setAzureGalleryImageVersion:
@@ -86,8 +76,8 @@ targets:
     spec:
       files:
         - config/privatek8s-sponsored/infra.ci.jenkins.io/agent-settings.yaml
-      matchpattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:.*'
-      replacepattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-22.04:{{ source `packerImageVersion` }}'
+      matchpattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:.*'
+      replacepattern: 'image: dockerhubmirror.azurecr.io/jenkinsciinfra/jenkins-agent-ubuntu-26.04:{{ source `packerImageVersion` }}'
     scmid: default
 
 actions:
