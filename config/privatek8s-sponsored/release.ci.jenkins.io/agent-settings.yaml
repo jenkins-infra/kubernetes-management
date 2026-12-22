@@ -175,7 +175,7 @@ jenkins:
             virtualMachineSize: "Standard_D8ads_v6"
             virtualNetworkName: "release-ci-jenkins-io-sponsored-vnet"
             virtualNetworkResourceGroupName: "release-ci-jenkins-io-sponsored"
-          - templateName: "packaging-windows-2025-amd64"
+          - templateName: "packaging-win-2025-amd64"
             agentWorkspace: "C:/Jenkins/agent"
             credentialsId: "azure-login"
             diskType: "managed"
