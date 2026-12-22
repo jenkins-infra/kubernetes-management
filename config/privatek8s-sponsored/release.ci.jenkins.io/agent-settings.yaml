@@ -200,6 +200,8 @@ jenkins:
               & "$env:ProgramFiles\Datadog\Datadog Agent\bin\agent.exe" restart-service
             imageTopLevelType: "advanced"
             launcher: "ssh"
+            javaPath: "C:/tools/jdk-25/bin/java"
+            jvmOptions: "-XX:+PrintCommandLineFlags"
             labels: "packaging-windows"
             location: "East US 2"
             maxVirtualMachinesLimit: 10
