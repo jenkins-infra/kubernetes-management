@@ -23,7 +23,7 @@ This project contains the following main directories:
 
 ## Requirements
 
-This project requires the following tools (more details within the [DockerFile](https://github.com/jenkins-infra/docker-helmfile/blob/main/Dockerfile)):
+The following tools are required to work with this repository:
 
 * `az`
 * `awscli`
@@ -37,6 +37,7 @@ This project requires the following tools (more details within the [DockerFile](
     * `helm-secrets`
     * `helm-git`
 
+For more details, see the [Dockerfile](https://github.com/jenkins-infra/docker-helmfile/blob/main/Dockerfile).
 
 ## Secrets
 

@@ -1,2 +1,3 @@
-In these config, we're setting/surcharging and updating the image.tag with updatecli (See ./updatecli/updatecli.d/docker-images).
-In ours charts config, there isn't any image.tag as we're updating the docker images in the helm charts and the corresponding repository https://github.com/jenkins-infra/helm-charts, generating new helm charts versions, monitored by updatecli in this repository. (See ./updatecli/updatecli.d/charts)
+In these configurations, Updatecli sets and updates the `image.tag` values (see `./updatecli/updatecli.d/docker-images`).
+
+The charts configuration does not use `image.tag`. Instead, Docker image versions are updated in the Helm charts in the corresponding repository, https://github.com/jenkins-infra/helm-charts. This process generates new Helm chart versions, which are monitored by Updatecli in this repository (see `./updatecli/updatecli.d/charts`).
