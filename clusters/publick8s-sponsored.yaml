@@ -32,7 +32,7 @@ releases:
   - name: datadog
     namespace: datadog
     chart: datadog/datadog
-    version: 3.286.1
+    version: 3.293.0
     values:
       - ../config/datadog.yaml.gotmpl
       - ../config/publick8s-sponsored/datadog.yaml
@@ -107,7 +107,7 @@ releases:
   - name: rating-jenkins-io
     namespace: rating-jenkins-io
     chart: jenkins-infra/rating
-    version: 0.6.18
+    version: 0.6.19
     values:
       - ../config/publick8s-sponsored/rating-jenkins-io.yaml
     secrets:
@@ -131,7 +131,7 @@ releases:
   - name: get-jenkins-io-content
     namespace: get-jenkins-io
     chart: jenkins-infra/mirrorbits
-    version: 5.12.3
+    version: 5.12.4
     values:
       - ../config/publick8s-sponsored/get-jenkins-io-content.yaml
     secrets:
@@ -151,7 +151,7 @@ releases:
   - name: updates-jenkins-io-content
     namespace: updates-jenkins-io
     chart: jenkins-infra/mirrorbits
-    version: 5.12.3
+    version: 5.12.4
     values:
       - ../config/publick8s-sponsored/updates-jenkins-io-content.yaml
     secrets:
@@ -159,7 +159,7 @@ releases:
   - name: updates-jenkins-io-rsync
     namespace: updates-jenkins-io
     chart: jenkins-infra/rsyncd
-    version: 3.2.38
+    version: 3.2.40
     values:
       - ../config/publick8s-sponsored/updates-jenkins-io-rsync.yaml
   - name: updates-jenkins-io-redirections
@@ -171,7 +171,7 @@ releases:
   - name: ldap-jenkins-io
     namespace: ldap-jenkins-io
     chart: jenkins-infra/ldap
-    version: 4.2.34
+    version: 4.2.38
     values:
       - ../config/publick8s-sponsored/ldap-jenkins-io.yaml
     secrets:
@@ -179,7 +179,7 @@ releases:
   - name: weekly-ci-jenkins-io
     namespace: weekly-ci-jenkins-io
     chart: jenkins/jenkins
-    version: 5.15.15
+    version: 5.15.21
     needs:
       - public-nginx-ingress/public-nginx-ingress # Required to expose both the UI and the webhooks endpoint
     values:
@@ -189,7 +189,7 @@ releases:
   - name: accounts-jenkins-io
     namespace: accounts-jenkins-io
     chart: jenkins-infra/accountapp
-    version: 0.11.36
+    version: 0.12.0
     needs:
       - ldap-jenkins-io/ldap-jenkins-io
     values:
