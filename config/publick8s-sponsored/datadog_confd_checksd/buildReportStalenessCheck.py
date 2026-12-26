@@ -44,7 +44,7 @@ class BuildReportStaleness(AgentCheck):
         job = instance['job']
         url = f"{BUILD_REPORTS_BASE}/{controller}/{job}/status.json"
         threshold_in_minutes = instance['threshold_in_minutes']
-        base_tags = [f"controller:{controller}"]
+        base_tags = [f"controller:{controller}", f"job:{job}"]
 
         self.warning(f"BuildReportStaleness: {controller}")
 
@@ -55,10 +55,8 @@ class BuildReportStaleness(AgentCheck):
             self.gauge('jenkins.build_report.build_ok', 0, tags=base_tags)
             return
 
-        job_name = data.get('job_name', 'unknown')
         build_status = data.get('build_status', 'UNKNOWN')
         tags = base_tags + [
-            f"job:{job_name}",
             f"build_status:{build_status.lower()}",
         ]
 
